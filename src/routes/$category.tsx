@@ -18,8 +18,8 @@ export const Route = createFileRoute("/$category")({
     if (!loaderData) return { meta: [{ title: "Not found — Screws & Tools" }, { name: "robots", content: "noindex" }] };
     const n = loaderData.name;
     return pageMeta(
-      `${n} in Nassau, Bahamas — Prices & Stock | Screws & Tools`,
-      `Buy ${n} in Nassau, Bahamas. See sizes, prices in BSD and what's in stock at Screws & Tools, 9 Faith Avenue.`,
+      `${n} in Nassau, Bahamas | Screws & Tools`,
+      `Buy ${n} in Nassau, Bahamas. See sizes and what's available at Screws & Tools, 9 Faith Avenue.`,
       `/${params.category}`,
     );
   },

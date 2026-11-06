@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ContactButtons, ProductCard, StockLabel } from "@/components/shop";
 import { productQuery } from "@/lib/queries";
-import { SHOP, formatPrice, pageMeta } from "@/lib/shop";
+import { SHOP, pageMeta } from "@/lib/shop";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ context, params }) => {
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/products/$slug")({
     const p = loaderData?.product;
     if (!p) return { meta: [{ title: "Product not found — Screws & Tools" }, { name: "robots", content: "noindex" }] };
     const title = `${p.name}${p.size ? ` ${p.size}` : ""} — Nassau, Bahamas | Screws & Tools`;
-    const desc = `${p.name} (${p.size}) ${p.price != null ? `for ${formatPrice(p.price)}` : ""} at Screws & Tools, ${SHOP.address}. ${p.in_stock ? "In stock now." : "Ask us about availability."}`;
+    const desc = `${p.name} (${p.size}) at Screws & Tools, ${SHOP.address}. ${p.in_stock ? "In stock now." : "Ask us about availability."}`;
     const m = pageMeta(title, desc, `/products/${params.slug}`);
     return {
       ...m,
@@ -30,8 +30,6 @@ export const Route = createFileRoute("/products/$slug")({
             description: `${p.name}, ${p.size}`,
             offers: {
               "@type": "Offer",
-              priceCurrency: "BSD",
-              ...(p.price != null ? { price: Number(p.price).toFixed(2) } : {}),
               availability: p.in_stock ? "https://schema.org/InStock" : "https://schema.org/LimitedAvailability",
               seller: { "@type": "HardwareStore", name: SHOP.name },
             },
@@ -65,7 +63,6 @@ function ProductPage() {
         <dl className="grid gap-2 text-lg">
           <div className="flex justify-between border-b pb-2"><dt className="text-muted-foreground">Size / spec</dt><dd className="font-semibold">{p.size || "—"}</dd></div>
           <div className="flex justify-between border-b pb-2"><dt className="text-muted-foreground">Category</dt><dd className="font-semibold">{p.category_name}</dd></div>
-          <div className="flex items-center justify-between"><dt className="text-muted-foreground">Price</dt><dd className="text-3xl font-bold">{formatPrice(p.price)}</dd></div>
         </dl>
         <StockLabel inStock={p.in_stock} />
       </div>

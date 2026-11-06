@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { MessageSquare, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { askHelper } from "@/lib/chat.functions";
-import { formatPrice, type Product } from "@/lib/shop";
+import { type Product } from "@/lib/shop";
 import { ContactButtons } from "./shop";
 
 type Msg = { role: "user" | "assistant"; content: string; products?: Product[] };
@@ -66,7 +66,7 @@ export function ChatHelper() {
                     <li key={p.id}>
                       <Link to="/products/$slug" params={{ slug: p.slug }} onClick={() => setOpen(false)} className="flex justify-between gap-2 rounded bg-secondary px-3 py-2 text-sm">
                         <span className="font-semibold">{p.name}</span>
-                        <span className="shrink-0">{formatPrice(p.price)}{p.in_stock ? "" : " · Ask us"}</span>
+                        <span className="shrink-0">{p.in_stock ? "" : "Ask us"}</span>
                       </Link>
                     </li>
                   ))}

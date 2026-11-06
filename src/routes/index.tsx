@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
       "Screws & Tools — Hardware Store in Nassau, Bahamas",
-      "Screws, bolts, nuts, washers, drill bits and hand tools at 9 Faith Avenue, Nassau, Bahamas. Check prices and stock online, then call or WhatsApp us.",
+      "Screws, bolts, nuts, washers, drill bits and hand tools at 9 Faith Avenue, Nassau, Bahamas. Browse products online, then call or WhatsApp us.",
       "/",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(categoriesQuery),
@@ -26,7 +26,7 @@ function Home() {
         <h1 className="text-5xl uppercase sm:text-6xl">
           Small parts. <span className="text-primary">Big results.</span>
         </h1>
-        <p className="text-xl text-muted-foreground">Fasteners and tools on Faith Avenue. Search what you need, check the price, then come grab it.</p>
+        <p className="text-xl text-muted-foreground">Fasteners and tools on Faith Avenue. Search what you need, then come grab it.</p>
         <SearchBar onSubmit={(q) => navigate({ to: "/products", search: { q } })} />
         <ContactButtons />
         <TodayHours />

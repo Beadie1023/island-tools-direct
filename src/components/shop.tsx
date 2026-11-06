@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Clock, MapPin, MessageCircle, Phone, Search, Star } from "lucide-react";
-import { DAY_NAMES, SHOP, hoursLabel, isOpenAt, nassauNow, reviewHref, whatsappHref, formatPrice, type Product } from "@/lib/shop";
+import { DAY_NAMES, SHOP, hoursLabel, isOpenAt, nassauNow, reviewHref, whatsappHref, type Product } from "@/lib/shop";
 import { cn } from "@/lib/utils";
 
 export function OpenBadge({ className }: { className?: string }) {
@@ -140,7 +140,6 @@ export function ProductCard({ p }: { p: Product }) {
         <span className="font-display text-2xl font-bold leading-tight">{p.name}</span>
         <span className="text-muted-foreground">{p.size}</span>
         <span className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-xl font-bold">{formatPrice(p.price)}</span>
           <StockLabel inStock={p.in_stock} />
         </span>
       </Link>
