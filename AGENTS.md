@@ -15,3 +15,4 @@
 - Admin CSV/Excel upload replaces the entire product list; slugs are made unique with `assignSlugs` (name, name-2, …).
 - Product search and paging are done server-side (48 per page) to keep pages fast with thousands of items.
 - The chat helper calls the AI gateway from a server function and links its suggestions to real catalogue products.
+- Serialize awaited loader query caches through Router's dehydrate/hydrate hooks with the existing root provider so data is restored before the first client render, preventing duplicate reads and hydration errors.

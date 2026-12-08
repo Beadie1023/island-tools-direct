@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { categoriesQuery } from "@/lib/queries";
 import { ContactButtons, MapEmbed, OpenBadge, ReviewButton, SearchBar, TodayHours } from "@/components/shop";
 import { pageMeta } from "@/lib/shop";
@@ -12,12 +12,14 @@ export const Route = createFileRoute("/")({
       "/",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(categoriesQuery),
+  errorComponent: () => <p className="text-lg">Categories couldn't load. Please refresh or call us.</p>,
+  notFoundComponent: () => <p className="text-lg">Page not found.</p>,
   component: Home,
 });
 
 function Home() {
   const navigate = useNavigate();
-  const { data: cats } = useQuery(categoriesQuery);
+  const { data: cats } = useSuspenseQuery(categoriesQuery);
   const top = [...(cats ?? [])].sort((a, b) => b.product_count - a.product_count).slice(0, 12);
   return (
     <div className="space-y-10">

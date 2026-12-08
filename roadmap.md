@@ -8,3 +8,4 @@
 - [x] "Ask Screws & Tools" chat helper that actually answers and suggests real products
 - [x] Chat helper gives WhatsApp +1 242-457-3331 (not shop phone)
 - [x] Add slogan "Small parts. Big results." to home hero
+- [x] Diagnose the owner's public-site timeout and verify the page-loading fix (public site responds; no outage detected; catalogue hydration error repaired in preview).

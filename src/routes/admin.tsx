@@ -14,6 +14,8 @@ export const Route = createFileRoute("/admin")({
     meta: [
       { title: "Owner admin — Screws & Tools, Nassau, Bahamas" },
       { name: "description", content: "Owner-only product management for Screws & Tools in Nassau, Bahamas." },
+      { property: "og:title", content: "Owner admin — Screws & Tools, Nassau, Bahamas" },
+      { property: "og:description", content: "Owner-only product management for Screws & Tools in Nassau, Bahamas." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

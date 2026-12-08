@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { ProductBrowser } from "@/components/product-browser";
 import { categoriesQuery, searchQuery } from "@/lib/queries";
@@ -24,13 +24,14 @@ export const Route = createFileRoute("/products/")({
       context.queryClient.ensureQueryData(categoriesQuery),
     ]),
   errorComponent: () => <p className="text-lg">Products couldn't load. Please refresh or call us.</p>,
+  notFoundComponent: () => <p className="text-lg">Products page not found.</p>,
   component: ProductsPage,
 });
 
 function ProductsPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: cats } = useQuery(categoriesQuery);
+  const { data: cats } = useSuspenseQuery(categoriesQuery);
   return (
     <div className="space-y-4">
       <h1 className="text-5xl uppercase">Products</h1>
