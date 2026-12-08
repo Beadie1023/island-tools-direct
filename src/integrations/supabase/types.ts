@@ -20,6 +20,7 @@ export type Database = {
           hits: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           hits?: number
@@ -46,6 +47,7 @@ export type Database = {
           subcategory: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           category_name?: string
@@ -80,6 +82,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -100,6 +103,7 @@ export type Database = {
           product_count: number | null
           slug: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       subcategories: {
@@ -108,6 +112,7 @@ export type Database = {
           product_count: number | null
           subcategory: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
