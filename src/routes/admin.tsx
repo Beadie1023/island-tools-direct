@@ -4,10 +4,12 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { deleteProduct, saveProduct, uploadProducts, verifyAdmin } from "@/lib/products.functions";
-import { searchQuery } from "@/lib/queries";
+import { categoriesQuery, searchQuery } from "@/lib/queries";
 import { keepPreviousData } from "@tanstack/react-query";
 import { formatPrice, type Product } from "@/lib/shop";
 import { parseRows, type ProductRow } from "@/lib/import";
+import { InventoryCategoryField } from "@/components/inventory-category-field";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -16,6 +18,8 @@ export const Route = createFileRoute("/admin")({
       { name: "description", content: "Owner-only product management for Screws & Tools in Nassau, Bahamas." },
       { property: "og:title", content: "Owner admin — Screws & Tools, Nassau, Bahamas" },
       { property: "og:description", content: "Owner-only product management for Screws & Tools in Nassau, Bahamas." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -117,7 +121,7 @@ function Dashboard({ pw, onLogout }: { pw: string; onLogout: () => void }) {
           <h2 className="text-2xl uppercase">Products ({data?.total.toLocaleString() ?? 0})</h2>
           <button onClick={() => setEditing("new")} className={`${btn} bg-primary text-primary-foreground`}>+ Add</button>
         </div>
-        {editing && <ProductForm pw={pw} product={editing === "new" ? null : editing} onDone={() => { setEditing(null); refresh(); }} />}
+        {editing && <ProductForm key={editing === "new" ? "new" : editing.id} pw={pw} product={editing === "new" ? null : editing} onDone={() => { setEditing(null); refresh(); }} />}
         <input placeholder="Filter…" value={filter} onChange={(e) => { setFilter(e.target.value); setPage(1); }} className={input} />
         <ul className="divide-y rounded-lg border bg-card">
           {data?.items.map((p) => (
@@ -152,6 +156,7 @@ function Dashboard({ pw, onLogout }: { pw: string; onLogout: () => void }) {
 
 function ProductForm({ pw, product, onDone }: { pw: string; product: Product | null; onDone: () => void }) {
   const save = useServerFn(saveProduct);
+  const categories = useQuery(categoriesQuery);
   return (
     <form
       key={product?.id ?? "new"}
@@ -180,13 +185,16 @@ function ProductForm({ pw, product, onDone }: { pw: string; product: Product | n
       }}
     >
       <label className="space-y-1"><span>Name</span><input name="name" required defaultValue={product?.name} className={input} /></label>
-      <label className="space-y-1"><span>Category</span><input name="category" required defaultValue={product ? product.category_name : ""} className={input} /></label>
+      <div className="min-w-0 space-y-2">
+        <InventoryCategoryField categories={categories.data ?? []} initialCategory={product?.category_name ?? ""} loading={categories.isPending} />
+        {categories.isError && <div className="space-y-1"><p className="text-destructive">Couldn't load categories.</p><Button type="button" variant="outline" onClick={() => { void categories.refetch(); }}>Retry</Button></div>}
+      </div>
       <label className="space-y-1"><span>Size / spec</span><input name="size" defaultValue={product?.size} className={input} /></label>
       <label className="space-y-1"><span>Price (BSD)</span><input name="price" type="number" step="0.01" min="0" defaultValue={product?.price ?? ""} className={input} /></label>
       <label className="flex min-h-12 items-center gap-3"><input name="in_stock" type="checkbox" defaultChecked={product?.in_stock ?? true} className="h-6 w-6 accent-primary" /> In stock</label>
       <div className="flex gap-2 sm:col-span-2">
-        <button className={`${btn} bg-primary text-primary-foreground`}>Save</button>
-        <button type="button" onClick={onDone} className={`${btn} bg-secondary`}>Cancel</button>
+        <Button type="submit" disabled={categories.isPending} className={btn}>Save</Button>
+        <Button type="button" variant="secondary" onClick={onDone} className={btn}>Cancel</Button>
       </div>
     </form>
   );

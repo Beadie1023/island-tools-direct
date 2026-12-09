@@ -17,3 +17,4 @@
 - The chat helper calls the AI gateway from a server function and links its suggestions to real catalogue products.
 - Serialize awaited loader query caches through Router's dehydrate/hydrate hooks with the existing root provider so data is restored before the first client render, preventing duplicate reads and hydration errors.
 - Public settings reads must allow only the catalogue update timestamp; other setting keys stay private to prevent future settings from being exposed.
+- Inventory category selection reuses the catalogue categories query and submits display names through the existing product save flow; new categories are derived from saved products, not a separate category write.
