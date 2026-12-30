@@ -28,7 +28,7 @@ function Home() {
         <h1 className="text-5xl uppercase sm:text-6xl">
           Small parts. <span className="text-primary">Big results.</span>
         </h1>
-        <p className="text-xl text-muted-foreground">Fasteners and tools on Faith Avenue. Search what you need, then come grab it.</p>
+        <p className="text-xl text-muted-foreground">Fasteners and Tools on #9 Faith Ave North. Search what you need.</p>
         <SearchBar onSubmit={(q) => navigate({ to: "/products", search: { q } })} />
         <ContactButtons />
         <TodayHours />
