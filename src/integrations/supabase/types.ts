@@ -36,11 +36,11 @@ export type Database = {
       products: {
         Row: {
           barcode: string | null
-          image_url: string | null
           category: string
           category_name: string
           created_at: string
           id: string
+          image_url: string | null
           in_stock: boolean
           name: string
           price: number | null
@@ -52,11 +52,11 @@ export type Database = {
         ComputedFields: never
         Insert: {
           barcode?: string | null
-          image_url?: string | null
           category: string
           category_name?: string
           created_at?: string
           id?: string
+          image_url?: string | null
           in_stock?: boolean
           name: string
           price?: number | null
@@ -67,11 +67,11 @@ export type Database = {
         }
         Update: {
           barcode?: string | null
-          image_url?: string | null
           category?: string
           category_name?: string
           created_at?: string
           id?: string
+          image_url?: string | null
           in_stock?: boolean
           name?: string
           price?: number | null
