@@ -59,6 +59,7 @@ function ProductPage() {
         <Link to="/$category" params={{ category: p.category }} className="underline">{p.category_name}</Link>
       </nav>
       <div className="space-y-3 rounded-lg border bg-card p-5">
+        {p.image_url && <img src={p.image_url} alt={p.name} className="max-h-80 w-full object-contain" />}
         <h1 className="text-4xl uppercase sm:text-5xl">{p.name}</h1>
         <dl className="grid gap-2 text-lg">
           <div className="flex justify-between border-b pb-2"><dt className="text-muted-foreground">Size / spec</dt><dd className="font-semibold">{p.size || "—"}</dd></div>

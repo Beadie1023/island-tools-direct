@@ -9,6 +9,7 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { formatPrice, type Product } from "@/lib/shop";
 import { parseRows, type ProductRow } from "@/lib/import";
 import { InventoryCategoryField } from "@/components/inventory-category-field";
+import { ScanItem } from "@/components/scan-item";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin")({
@@ -78,6 +79,8 @@ function Dashboard({ pw, onLogout }: { pw: string; onLogout: () => void }) {
         <h1 className="text-4xl uppercase">Owner admin</h1>
         <button onClick={onLogout} className="underline">Log out</button>
       </div>
+
+      <ScanItem pw={pw} onSaved={refresh} />
 
       <section className="space-y-3 rounded-lg border bg-card p-5">
         <h2 className="text-2xl uppercase">Bulk upload (CSV or Excel)</h2>

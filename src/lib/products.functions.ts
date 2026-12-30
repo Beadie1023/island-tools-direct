@@ -3,7 +3,7 @@ import { z } from "zod";
 import { checkAdmin, publicClient } from "./products.server";
 import { assignSlugs, slugify, type Category, type Product } from "./shop";
 
-const COLS = "id, slug, name, category, category_name, size, price, in_stock";
+const COLS = "id, slug, name, category, category_name, size, price, in_stock, image_url, barcode";
 export const PAGE_SIZE = 48;
 
 export const searchProducts = createServerFn({ method: "GET" })
@@ -64,10 +64,14 @@ const row = z.object({
   size: z.string().trim().max(200).default(""),
   price: z.number().nonnegative().nullable(),
   in_stock: z.boolean(),
+  barcode: z.string().max(14).optional(),
+  image_url: z.string().url().startsWith("https://").max(1000).nullable().optional(),
 });
 
-const toRecord = (r: z.infer<typeof row>) => ({
+const toRecord = ({ barcode, image_url, ...r }: z.infer<typeof row>) => ({
   ...r,
+  ...(barcode !== undefined && { barcode }),
+  ...(image_url !== undefined && { image_url }),
   category: slugify(r.category),
   category_name: r.category,
   updated_at: new Date().toISOString(),
@@ -85,7 +89,17 @@ export const uploadProducts = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     checkAdmin(data.password);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const records = assignSlugs(data.rows.map(toRecord));
+    // Keep scanned barcodes and photos for items with the same name and size.
+    const key = (p: { name: string; size: string }) => `${p.name}|${p.size}`.toLowerCase();
+    const kept = new Map<string, { barcode: string | null; image_url: string | null }>();
+    for (let from = 0; ; from += 1000) {
+      const { data: old, error } = await supabaseAdmin.from("products").select("name, size, barcode, image_url")
+        .or("barcode.not.is.null,image_url.not.is.null").order("id").range(from, from + 999);
+      if (error) throw new Error("Upload failed: " + error.message);
+      for (const p of old) kept.set(key(p), { barcode: p.barcode, image_url: p.image_url });
+      if (old.length < 1000) break;
+    }
+    const records = assignSlugs(data.rows.map((r) => ({ ...toRecord(r), barcode: null as string | null, image_url: null as string | null, ...kept.get(key(r)) })));
     const del = await supabaseAdmin.from("products").delete().not("id", "is", null);
     if (del.error) throw new Error("Upload failed: " + del.error.message);
     for (let i = 0; i < records.length; i += 500) {

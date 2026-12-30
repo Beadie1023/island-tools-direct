@@ -35,6 +35,8 @@ export type Database = {
       }
       products: {
         Row: {
+          barcode: string | null
+          image_url: string | null
           category: string
           category_name: string
           created_at: string
@@ -49,6 +51,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          barcode?: string | null
+          image_url?: string | null
           category: string
           category_name?: string
           created_at?: string
@@ -62,6 +66,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          barcode?: string | null
+          image_url?: string | null
           category?: string
           category_name?: string
           created_at?: string

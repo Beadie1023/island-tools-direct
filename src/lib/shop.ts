@@ -100,6 +100,8 @@ export type Product = {
   size: string;
   price: number | null;
   in_stock: boolean;
+  image_url?: string | null;
+  barcode?: string | null;
 };
 
 export const pageMeta = (title: string, description: string, url: string) => ({
