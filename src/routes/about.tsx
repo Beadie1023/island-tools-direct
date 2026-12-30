@@ -6,7 +6,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageMeta(
       "About & Contact — Screws & Tools, Nassau, Bahamas",
-      "Visit Screws & Tools at 9 Faith Avenue, Nassau, Bahamas. Opening hours, phone, WhatsApp and directions for your local hardware store.",
+      "Visit Screws & Tools at 9 Faith Avenue North, Nassau, Bahamas. Opening hours, phone, WhatsApp and directions for your local hardware store.",
       "/about",
     ),
   component: About,
@@ -18,7 +18,7 @@ function About() {
       <section className="space-y-4">
         <h1 className="text-5xl uppercase">About &amp; Contact</h1>
         <p className="text-xl">
-          Screws &amp; Tools is a small, local hardware store on Faith Avenue in Nassau. We keep the fasteners and tools
+          Screws &amp; Tools is a small, local hardware store on Faith Avenue North in Nassau. We keep the fasteners and tools
           builders, contractors and homeowners actually need — screws, bolts, nuts, washers, drill bits and more — and we'll
           help you find the right one.
         </p>

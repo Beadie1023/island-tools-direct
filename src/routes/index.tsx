@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
       "Screws & Tools — Hardware Store in Nassau, Bahamas",
-      "Screws, bolts, nuts, washers, drill bits and hand tools at 9 Faith Avenue, Nassau, Bahamas. Browse products online, then call or WhatsApp us.",
+      "Screws, bolts, nuts, washers, drill bits and hand tools at 9 Faith Avenue North, Nassau, Bahamas. Browse products online, then call or WhatsApp us.",
       "/",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(categoriesQuery),

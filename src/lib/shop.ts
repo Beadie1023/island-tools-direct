@@ -1,15 +1,15 @@
 export const SHOP = {
   name: "Screws & Tools",
-  street: "9 Faith Avenue",
+  street: "9 Faith Avenue North",
   city: "Nassau",
   country: "The Bahamas",
-  address: "9 Faith Avenue, Nassau, The Bahamas",
+  address: "9 Faith Avenue North, Nassau, The Bahamas",
   phone: "+1 242-341-7337",
   phoneHref: "tel:+12423417337",
   whatsapp: "12424573331",
   googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJcaUG-iZjL4kROZGCChl9abE",
-  mapEmbed: "https://www.google.com/maps?q=9+Faith+Avenue,+Nassau,+Bahamas&output=embed",
-  mapLink: "https://www.google.com/maps/search/?api=1&query=9+Faith+Avenue+Nassau+Bahamas",
+  mapEmbed: "https://www.google.com/maps?q=9+Faith+Avenue+North,+Nassau,+Bahamas&output=embed",
+  mapLink: "https://www.google.com/maps/search/?api=1&query=9+Faith+Avenue+North+Nassau+Bahamas",
 };
 
 export const whatsappHref = () =>

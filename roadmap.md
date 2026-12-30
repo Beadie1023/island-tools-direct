@@ -10,3 +10,4 @@
 - [x] Add slogan "Small parts. Big results." to home hero
 - [x] Diagnose the owner's public-site timeout and verify the page-loading fix (public site responds; no outage detected; catalogue hydration error repaired in preview).
 - [x] Add category dropdowns in the owner inventory form, including a new-category option (selection and edit state verified on desktop/mobile; form submissions tested without changing inventory).
+- [x] Street address "9 Faith Avenue North" everywhere: footer, contact page, map, page descriptions, chat helper

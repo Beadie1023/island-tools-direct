@@ -19,7 +19,7 @@ export const Route = createFileRoute("/$category")({
     const n = loaderData.name;
     return pageMeta(
       `${n} in Nassau, Bahamas | Screws & Tools`,
-      `Buy ${n} in Nassau, Bahamas. See sizes and what's available at Screws & Tools, 9 Faith Avenue.`,
+      `Buy ${n} in Nassau, Bahamas. See sizes and what's available at Screws & Tools, 9 Faith Avenue North.`,
       `/${params.category}`,
     );
   },

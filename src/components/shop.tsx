@@ -81,7 +81,7 @@ export function MapEmbed() {
   return (
     <div className="overflow-hidden rounded-lg border">
       <iframe
-        title="Map showing Screws & Tools at 9 Faith Avenue, Nassau"
+        title="Map showing Screws & Tools at 9 Faith Avenue North, Nassau"
         src={SHOP.mapEmbed}
         className="h-64 w-full md:h-80"
         loading="lazy"
