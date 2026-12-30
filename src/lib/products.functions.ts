@@ -64,7 +64,7 @@ const row = z.object({
   size: z.string().trim().max(200).default(""),
   price: z.number().nonnegative().nullable(),
   in_stock: z.boolean(),
-  barcode: z.string().max(14).optional(),
+  barcode: z.string().max(64).optional(),
   image_url: z.string().url().startsWith("https://").max(1000).nullable().optional(),
 });
 
@@ -99,7 +99,7 @@ export const uploadProducts = createServerFn({ method: "POST" })
       for (const p of old) kept.set(key(p), { barcode: p.barcode, image_url: p.image_url });
       if (old.length < 1000) break;
     }
-    const records = assignSlugs(data.rows.map((r) => ({ ...toRecord(r), barcode: null as string | null, image_url: null as string | null, ...kept.get(key(r)) })));
+    const records = assignSlugs(data.rows.map((r) => ({ ...toRecord(r), image_url: kept.get(key(r))?.image_url ?? null, barcode: r.barcode || kept.get(key(r))?.barcode || null })));
     const del = await supabaseAdmin.from("products").delete().not("id", "is", null);
     if (del.error) throw new Error("Upload failed: " + del.error.message);
     for (let i = 0; i < records.length; i += 500) {
