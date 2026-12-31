@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { checkAdmin, publicClient } from "./products.server";
-import { assignSlugs, slugify, type Category, type Product } from "./shop";
+import { checkAdmin, publicClient } from "@/lib/products.server";
+import { assignSlugs, slugify, type Category, type Product } from "@/lib/shop";
 
 const COLS = "id, slug, name, category, category_name, size, price, in_stock, image_url, barcode";
 export const PAGE_SIZE = 48;

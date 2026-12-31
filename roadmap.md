@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Repair barcode lookup: reuse saved items without online requests, try Serper as backup, and preserve manual entry on provider failures. Desktop/mobile lookup checked without saving stock; this barcode has no available online match while the provider is limited.
+- [x] Repair missing imports reported by the preview checks.
 - [x] Build site (home, products, categories, product pages, about, admin, SEO)
 - [x] Remove sample products/categories; import real CSV (~3,700 items)
 - [x] Categories derived from CSV values with clean slugs
